@@ -78,15 +78,17 @@ Phase 6 のレビュー指摘には `finding_id`（`F-001`...）を付与し、�
 | architect                          | opus   | アーキテクチャ判断・根本原因診断                           |
 | planner                            | opus   | 計画作成。Group 単位の並列マーカーで executor 並列化を指示 |
 | critic                             | opus   | 計画品質ゲート                                             |
-| executor                           | sonnet | 実装。autopilot 内は complexity: high のときだけ opus。ship/dispatch では opus 固定 |
+| executor                           | sonnet | 実装。autopilot 内は complexity: high のときだけ fable。ship/dispatch では fable 固定 |
 | test-engineer / debugger           | sonnet | テスト作成 / 失敗修正                                      |
 | reviewer / ai-antipattern-reviewer | sonnet | コード品質 / AI 生成のコード・コメント・ドキュメントのアンチパターン |
 | security-reviewer                  | opus   | セキュリティレビュー                                       |
 | scout                              | haiku  | 高速偵察                                                   |
 
-Phase 4 で planner が `complexity: high` を付けたタスクは Task の `model="opus"` で起動する。Phase 6 の 3 レビューアは 1 メッセージ内で並列起動する。Phase 4 も同一 Group 内タスクは 1 メッセージで並列起動。
+Phase 4 で planner が `complexity: high` を付けたタスクは Task の `model="fable"` で起動する。Phase 6 の 3 レビューアは 1 メッセージ内で並列起動する。Phase 4 も同一 Group 内タスクは 1 メッセージで並列起動。
 
-`executor.md` の frontmatter は既定 `sonnet`。Task の `model` は frontmatter を上書きするため、呼び出し側で切り替える。ship/dispatch は上流の分析・設計フェーズを経ずいきなり実装に入るので、判断品質を確保するため complexity によらず `model="opus"` を固定で渡す。
+`executor.md` の frontmatter は既定 `sonnet`。Task の `model` は frontmatter を上書きするため、呼び出し側で切り替える。
+
+ship/dispatch は上流の分析・設計フェーズを経ずいきなり実装に入るので、判断品質を確保する目的で complexity によらず最上位モデルの `model="fable"` を固定で渡す。
 
 ## 共通ポリシー
 

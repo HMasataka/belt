@@ -135,7 +135,7 @@ planner の計画の Group 単位で並列実行。Group 間は逐次。
 | 追加指示 | `## 担当タスク\n{計画の Task G.T の詳細}`   |
 | 参照     | `latest_planner`, `latest_critic`（あれば） |
 | ポリシー | あり                                        |
-| model    | complexity: high → opus, それ以外 → sonnet  |
+| model    | complexity: high → fable, それ以外 → sonnet |
 
 ルール:
 

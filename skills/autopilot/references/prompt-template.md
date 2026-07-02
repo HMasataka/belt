@@ -126,7 +126,7 @@ executor の場合は `model` パラメータを追加:
 ```text
 Task(
   subagent_type="belt:executor",
-  model="{complexity に応じて sonnet または opus}",
+  model="{complexity に応じて sonnet または fable}",
   prompt="`.belt/phases/prompts/executor-g{G}t{T}-i{iteration}.md` を Read ツールで読み、指示に従ってください。作業結果を `.belt/phases/outputs/executor-g{G}t{T}-i{iteration}.md` に Write ツールで保存してください。"
 )
 ```
