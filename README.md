@@ -94,7 +94,7 @@ Claude Code 用の最小構成オートパイロットプラグイン。
 1. **要件分析** — Analyst (opus) がギャップ・ガードレール・エッジケースを分析
 1. **設計・計画** — Architect → Planner (opus) が実装計画を作成
 1. **計画レビュー** — Critic (opus) が計画を評価、REJECT 時は最大3回リトライ
-1. **実装** — Executor がグループ単位で並列実行 (complexity: high は opus、normal は sonnet)
+1. **実装** — Executor がグループ単位で並列実行 (complexity: high は fable、normal は sonnet)
 1. **QA** — Test Engineer + ビルド・テスト検証、失敗時は Debugger で最大2回リトライ
 1. **レビュー** — Reviewer + Security Reviewer (sonnet) が品質・セキュリティをチェック
 
@@ -116,7 +116,7 @@ flowchart TD
     P2R -->|Yes| P4
     P3 -->|ACCEPT| P4
 
-    P4["Phase 4: Executor<br>実装 (並列)<br>high→opus / normal→sonnet"]
+    P4["Phase 4: Executor<br>実装 (並列)<br>high→fable / normal→sonnet"]
     P4 --> P5
 
     P5["Phase 5: QA<br>Test Engineer → Debugger"]
